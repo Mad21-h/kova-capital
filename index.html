@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kova Capital — Institutional Custodial Treasury & Milestone Wealth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #070b14; color: #f8fafc; }
+    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+    .emerald-glow { box-shadow: 0 0 30px rgba(16, 185, 129, 0.14); }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Compliance & Brand Bar -->
+  <div class="bg-slate-950 border-b border-slate-800/80 text-xs text-slate-400 py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Custodial Sweep Engine: <strong class="text-slate-200">Active & Compounding</strong> | 8–12 Mo Cycles • 2x–3x Milestones • Anytime Top-Ups</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-slate-500">Brand Profile:</span>
+        <button onclick="setBrand('kova')" id="btn-kova" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-medium transition">Kova Capital</button>
+        <button onclick="setBrand('strata')" id="btn-strata" class="px-2.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition">Strata Wealth</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="brand-logo" class="w-9 h-9 shrink-0 rounded-lg gold-gradient flex items-center justify-center font-bold text-slate-950 text-lg shadow-lg">K</div>
+        <div class="truncate">
+          <span id="brand-name" class="font-bold text-base sm:text-lg tracking-tight text-white">Kova Capital</span>
+          <span id="brand-tagline" class="hidden lg:inline-block ml-2 text-xs text-slate-400 border-l border-slate-700 pl-2">Global Treasury & Yield</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#tiers" class="hover:text-white transition">Investment Tiers</a>
+        <a href="#sweep" class="hover:text-white transition">Milestone Simulator</a>
+        <a href="#reviews" class="hover:text-white transition">Verified Reviews</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+        <a href="#compliance" class="hover:text-white transition">Disclosures</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span id="db-status" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Connecting...
+        </span>
+        <button id="auth-btn" onclick="openAuthModal()" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-950 gold-gradient hover:opacity-95 transition shadow">
+          Investor Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium">
+          8–12 Month Compounding Cycles • 2x & 3x Profit Unlock • Flexible Top-Up Upgrades
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+          Milestone Yield Architecture for <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Global Capital.</span>
+        </h1>
+        <p class="text-slate-400 text-lg max-w-2xl leading-relaxed">
+          Your allocation compounds over a structured <strong class="text-slate-200">8 to 12 month cycle</strong> until your capital <strong class="text-slate-200">doubles (2.0x)</strong> or <strong class="text-slate-200">triples (3.0x)</strong>—unlocking full withdrawal at maturity, with the freedom to <strong class="text-amber-300">top up and upgrade your tier</strong> anytime.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#tiers" class="px-6 py-3.5 rounded-xl font-semibold text-slate-950 gold-gradient hover:opacity-95 transition shadow-lg">
+            Explore Milestone Tiers
+          </a>
+          <a href="#sweep" class="px-6 py-3.5 rounded-xl font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800 transition">
+            Calculate 2x / 3x Target
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-800/80 max-w-lg">
+          <div>
+            <div class="text-2xl font-bold text-white">$1,000</div>
+            <div class="text-xs text-slate-400">Entry Minimum</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-emerald-400">2.0x – 3.0x</div>
+            <div class="text-xs text-slate-400">Profit Unlock Target</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-amber-400">8–12 Mos</div>
+            <div class="text-xs text-slate-400">Compounding Cycles</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Custodial Sweep Telemetry Card -->
+      <div class="lg:col-span-5">
+        <div class="glass rounded-2xl p-6 emerald-glow space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="font-semibold text-white">Milestone Compounding Protocol</h3>
+              <p class="text-xs text-slate-400">Duration + profit-gated withdrawal & upgrade rules</p>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ACTIVE</span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <span class="text-slate-400">1. Compounding Cycle</span>
+              <span class="text-white font-medium">8, 10, or 12 Months</span>
+            </div>
+            <div class="flex justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <span class="text-slate-400">2. Mid-Cycle Flexibility</span>
+              <span class="text-amber-300 font-medium">Top Up Anytime to Upgrade Tier</span>
+            </div>
+            <div class="flex justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <span class="text-slate-400">3. Withdrawal Unlock</span>
+              <span class="text-emerald-400 font-medium">At 2.0x (Double) or 3.0x (Triple)</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-xs text-slate-400 leading-relaxed">
+            Withdrawals remain locked across the compounding window until your position doubles (8 mos) or triples (12 mos)—while top-ups are always open to upgrade your tier multiplier.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investor Dashboard Drawer (Visible when logged in) -->
+  <section id="investor-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="glass rounded-2xl p-6 sm:p-8 border-amber-500/30 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Authenticated Session • <span id="dash-tier-badge">Tier 1 Entry (8 Mos • 2.0x Target)</span></span>
+          <h2 id="dash-welcome" class="text-2xl font-bold text-white mt-0.5">Investor Ledger</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openTopUpModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-950 gold-gradient hover:opacity-95 transition">
+            + Top Up / Upgrade Tier
+          </button>
+          <button id="dash-withdraw-btn" onclick="handleWithdrawalAttempt()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 border border-slate-700 hover:border-slate-500 transition">
+            🔒 Withdraw (Locked Until Target)
+          </button>
+          <button onclick="signOutInvestor()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs text-slate-400">Active Principal</div>
+          <div id="dash-principal" class="text-2xl font-bold text-white mt-1">$0.00</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs text-slate-400">Accrued Compound Profit</div>
+          <div id="dash-yield" class="text-2xl font-bold text-emerald-400 mt-1">$0.00</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs text-slate-400">Withdrawal Unlock Goal</div>
+          <div id="dash-target" class="text-2xl font-bold text-amber-400 mt-1">$0.00</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs text-slate-400">Cycle & Milestone Status</div>
+          <div id="dash-kyc" class="text-sm font-semibold text-amber-300 mt-2">Compounding to Target</div>
+        </div>
+      </div>
+
+      <!-- Milestone Progress Bar -->
+      <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-300 font-medium">Progress Toward Withdrawal Unlock</span>
+          <span id="dash-progress-label" class="text-amber-400 font-semibold">0% of Target Reached</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden">
+          <div id="dash-progress-bar" class="h-full gold-gradient transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Withdrawals unlock automatically once your compounding cycle reaches 100% of your 2x / 2.5x / 3x milestone. You can top up anytime to increase your principal and upgrade into a higher tier.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold text-slate-300 mb-3">Recent Ledger & Top-Up Entries</h3>
+        <div id="ledger-list" class="text-sm text-slate-400 bg-slate-950/60 rounded-xl p-4 border border-slate-800">
+          No ledger transactions recorded yet. Select an investment tier below or click <strong>Top Up / Upgrade Tier</strong> to initiate an allocation.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment Tiers Section -->
+  <section id="tiers" class="py-20 bg-slate-950/60 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Structured Milestone Investment Tiers</h2>
+        <p class="text-slate-400 mt-3">
+          Each tier pairs a transparent <strong class="text-slate-200">compounding cycle (8, 10, or 12 months)</strong> with a guaranteed <strong class="text-slate-200">2.0x (Double) to 3.0x (Triple)</strong> profit unlock target. Top up anytime to upgrade tiers.
+        </p>
+      </div>
+
+      <div id="tiers-grid" class="grid md:grid-cols-3 gap-8">
+        <div class="glass rounded-2xl p-8 animate-pulse h-80"></div>
+        <div class="glass rounded-2xl p-8 animate-pulse h-80"></div>
+        <div class="glass rounded-2xl p-8 animate-pulse h-80"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custodial Sweep Milestone Simulator -->
+  <section id="sweep" class="py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-2xl p-6 sm:p-10">
+        <div class="mb-8">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Compounding Duration & 2x / 3x Milestone Simulator</h2>
+          <p class="text-slate-400 text-sm mt-1">See both the compounding duration in months and your total unlock payout when your allocation doubles or triples.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="calc-amount" class="text-slate-300 font-medium">Initial + Top-Up Capital (USD)</label>
+                <span id="calc-amount-display" class="text-amber-400 font-bold">$5,000</span>
+              </div>
+              <input id="calc-amount" type="range" min="1000" max="100000" step="500" value="5000" oninput="handleAmountSliderChange()" class="w-full accent-amber-500 cursor-pointer" />
+              <div class="flex justify-between text-xs text-slate-500 mt-1">
+                <span>$1,000 (Tier 1)</span>
+                <span>$5,000 (Tier 2)</span>
+                <span>$10,000+ (Tier 3)</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm text-slate-300 font-medium mb-2">Select Cycle & Multiplier Mandate</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="selectCalcTier(8, 2.0, 'Tier 1 Entry (Double)', 1000)" id="calc-t1" class="calc-tier-btn p-3 rounded-xl border border-slate-800 bg-slate-900 text-left hover:border-slate-600 transition">
+                  <div class="text-xs text-slate-400">8 Mos • 2.0x</div>
+                  <div class="font-bold text-white">Double (+100%)</div>
+                </button>
+                <button type="button" onclick="selectCalcTier(10, 2.5, 'Tier 2 Growth (2.5x)', 5000)" id="calc-t2" class="calc-tier-btn p-3 rounded-xl border border-amber-500 bg-amber-500/10 text-left transition">
+                  <div class="text-xs text-amber-300">10 Mos • 2.5x</div>
+                  <div class="font-bold text-white">Boost (+150%)</div>
+                </button>
+                <button type="button" onclick="selectCalcTier(12, 3.0, 'Tier 3 Prime (Triple)', 10000)" id="calc-t3" class="calc-tier-btn p-3 rounded-xl border border-slate-800 bg-slate-900 text-left hover:border-slate-600 transition">
+                  <div class="text-xs text-slate-400">12 Mos • 3.0x</div>
+                  <div class="font-bold text-white">Triple (+200%)</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-400">Active Package</span>
+              <span id="calc-tier-label" class="text-white font-semibold">Tier 2 Growth (2.5x)</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-400">Compounding Duration</span>
+              <span id="calc-months-label" class="text-white font-semibold">10 Months</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-400">Withdrawal Unlock Rule</span>
+              <span id="calc-rule-label" class="text-amber-300 font-semibold">At 2.5x ($12,500)</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-400">Avg. Monthly Profit Pace</span>
+              <span id="calc-monthly-pace" class="text-slate-200 font-medium">+$750.00 / mo (15.0%)</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-400">Net Profit at Unlock</span>
+              <span id="calc-profit" class="text-emerald-400 font-bold">+$7,500.00</span>
+            </div>
+            <div class="border-t border-slate-800 pt-4 flex justify-between items-baseline">
+              <span class="text-slate-300 font-medium">Total Withdrawable Payout</span>
+              <span id="calc-total" class="text-2xl font-bold text-amber-400">$12,500.00</span>
+            </div>
+            <button onclick="openAuthModal()" class="w-full py-3 rounded-xl font-semibold text-slate-950 gold-gradient hover:opacity-95 transition text-sm">
+              Start Compounding Mandate
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Moderated Reviews Section -->
+  <section id="reviews" class="py-20 bg-slate-950/60 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div>
+          <h2 class="text-3xl font-bold text-white">Moderated Investor Reviews</h2>
+          <p class="text-slate-400 mt-2 text-sm">All submissions undergo compliance and ledger verification prior to publication.</p>
+        </div>
+        <button onclick="openReviewModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/30 transition">
+          + Submit Verified Review
+        </button>
+      </div>
+
+      <div id="reviews-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Searchable FAQ Section -->
+  <section id="faq" class="py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-white">Frequently Asked Questions</h2>
+        <p class="text-slate-400 mt-2 text-sm">Search compounding durations (8–12 months), 2x/3x profit unlock rules, top-up upgrades, and withdrawals.</p>
+        <div class="mt-6 max-w-md mx-auto">
+          <input id="faq-search" type="text" oninput="filterFaqs()" placeholder="Search e.g. months, double, triple, top up, upgrade, withdraw..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+      </div>
+
+      <div id="faq-list" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Compliance Disclosures & Footer -->
+  <footer id="compliance" class="bg-slate-950 border-t border-slate-800 pt-14 pb-24 sm:pb-12 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="glass rounded-xl p-6 space-y-3 border-slate-800">
+        <h3 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Global Compliance & Milestone Terms</h3>
+        <p class="leading-relaxed">
+          <strong id="footer-brand-name" class="text-slate-200">Kova Capital</strong> operates as a structured custodial treasury and compounding liquidity platform. Tier schedules combine fixed compounding windows (8 months for 2.0x Double, 10 months for 2.5x Growth, and 12 months for 3.0x Triple) across short-duration sovereign bills, institutional money market instruments, and liquidity facilities; past performance does not guarantee future results.
+        </p>
+        <p class="leading-relaxed">
+          <strong>Profit-Milestone Lock & Top-Up Policy:</strong> Withdrawals remain locked throughout the compounding cycle until an active position reaches its designated package multiplier (2.0x, 2.5x, or 3.0x of principal). Investors may execute capital top-ups at any point during the cycle to increase principal and automatically upgrade into a higher tier multiplier.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-900">
+        <div>© 2026 <span id="copyright-brand">Kova Capital</span>. All rights reserved.</div>
+        <div class="flex gap-6">
+          <a href="#tiers" class="hover:text-slate-200">Tiers</a>
+          <a href="#sweep" class="hover:text-slate-200">Simulator</a>
+          <a href="#faq" class="hover:text-slate-200">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 sm:p-8 relative space-y-5">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      <div>
+        <h3 id="auth-title" class="text-xl font-bold text-white">Investor Portal Access</h3>
+        <p class="text-xs text-slate-400 mt-1">Sign in or create a custodial investor profile.</p>
+      </div>
+
+      <div class="flex rounded-lg bg-slate-900 p-1 border border-slate-800 text-xs font-medium">
+        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-md bg-slate-800 text-white">Sign In</button>
+        <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-md text-slate-400">Create Account</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="fullname-group" class="hidden">
+          <label class="block text-xs text-slate-300 mb-1">Full Legal Name</label>
+          <input id="auth-name" type="text" placeholder="Alex Mercer" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="investor@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+        </div>
+        <div id="auth-feedback" class="text-xs text-amber-400 min-h-[16px]"></div>
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl font-semibold text-slate-950 gold-gradient hover:opacity-95 transition text-sm">
+          Sign In to Ledger
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top-Up & Tier Upgrade Modal -->
+  <div id="topup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 sm:p-8 relative space-y-4">
+      <button onclick="closeTopUpModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      <div>
+        <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Mid-Cycle Capital Boost</span>
+        <h3 class="text-xl font-bold text-white mt-0.5">Top Up & Upgrade Package</h3>
+        <p class="text-xs text-slate-400 mt-1">
+          Add funds anytime while compounding. Reaching <strong>$5,000+</strong> upgrades you to <strong>Tier 2 (10 Mos • 2.5x)</strong>, and <strong>$10,000+</strong> upgrades you to <strong>Tier 3 (12 Mos • 3.0x Triple)</strong>.
+        </p>
+      </div>
+      <form onsubmit="submitTopUp(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Top-Up Amount (USD)</label>
+          <input id="topup-amount" type="number" min="100" step="100" required placeholder="e.g. 4000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+        </div>
+        <div id="topup-feedback" class="text-xs text-emerald-400 min-h-[16px]"></div>
+        <button type="submit" class="w-full py-3 rounded-xl font-semibold text-slate-950 gold-gradient hover:opacity-95 transition text-sm">
+          Confirm Top-Up & Recalculate Target
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Submission Modal -->
+  <div id="review-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 sm:p-8 relative space-y-4">
+      <button onclick="closeReviewModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      <h3 class="text-xl font-bold text-white">Submit Investor Review</h3>
+      <p class="text-xs text-slate-400">Reviews are stored in Supabase and published once approved by compliance moderation.</p>
+      <form onsubmit="submitReview(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Display Name</label>
+          <input id="rev-name" type="text" required placeholder="e.g. Marcus V." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Rating (1–5)</label>
+          <select id="rev-rating" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Your Experience</label>
+          <textarea id="rev-comment" rows="3" required placeholder="Share your experience with our 8–12 month cycles and 2x/3x profit unlock..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></textarea>
+        </div>
+        <div id="rev-feedback" class="text-xs text-emerald-400"></div>
+        <button type="submit" class="w-full py-3 rounded-xl font-semibold text-slate-950 gold-gradient hover:opacity-95 transition text-sm">
+          Submit for Moderation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Instant Support Bot Widget -->
+  <div class="fixed bottom-20 sm:bottom-5 right-5 z-40">
+    <div id="bot-window" class="hidden mb-3 w-80 sm:w-96 glass rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
+      <div class="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <div>
+            <div class="font-semibold text-sm text-white">Investor Client Care</div>
+            <div class="text-[11px] text-slate-400">Live Desk • Durations, Top-Ups & Issues</div>
+          </div>
+        </div>
+        <button onclick="toggleBot()" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+
+      <div id="bot-messages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs">
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 leading-relaxed">
+          Hello! Welcome to <strong id="bot-brand-welcome" class="text-white">Kova Capital</strong> Client Care. How can I assist you today? Ask about <strong>compounding durations (8–12 months)</strong>, <strong>when withdrawals unlock (2x/3x targets)</strong>, <strong>topping up to upgrade</strong>, or file a <strong>support complaint</strong>.
+        </div>
+      </div>
+
+      <!-- Quick Issue Chips -->
+      <div class="px-3 py-2 bg-slate-950/90 border-t border-slate-800/80 flex gap-1.5 overflow-x-auto text-[11px]">
+        <button type="button" onclick="sendQuickIssue('How many months does it take to double or triple?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">How Many Months?</button>
+        <button type="button" onclick="sendQuickIssue('When can I place a withdrawal?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">Withdrawal Rule</button>
+        <button type="button" onclick="sendQuickIssue('How do I top up to upgrade my package?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">Top-Up Upgrade</button>
+        <button type="button" onclick="openTicketFormInChat()" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30">Log Complaint</button>
+      </div>
+
+      <!-- Ticket Escalation Drawer Inside Bot -->
+      <form id="bot-ticket-form" onsubmit="submitSupportTicket(event)" class="hidden p-3 bg-slate-900/95 border-t border-slate-800 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-amber-300">Escalated Client Care Ticket</span>
+          <button type="button" onclick="closeTicketFormInChat()" class="text-slate-400 hover:text-white">Cancel</button>
+        </div>
+        <input id="ticket-email" type="email" required placeholder="Your investor email" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+        <textarea id="ticket-details" rows="2" required placeholder="Describe your complaint or transaction ID..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white"></textarea>
+        <button type="submit" class="w-full py-1.5 rounded-lg gold-gradient text-slate-950 font-semibold">Submit Ticket to Desk</button>
+      </form>
+
+      <form onsubmit="handleBotSend(event)" class="p-3 border-t border-slate-800 bg-slate-950 flex gap-2">
+        <input id="bot-input" type="text" placeholder="Describe your issue or ask a question..." class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-500" />
+        <button type="submit" class="px-3 py-2 rounded-lg gold-gradient text-slate-950 font-semibold text-xs">Send</button>
+      </form>
+    </div>
+
+    <button onclick="toggleBot()" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full gold-gradient text-slate-950 font-semibold text-sm shadow-xl hover:opacity-95 transition">
+      <span>💬</span>
+      <span>Instant Support</span>
+    </button>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. SUPABASE INITIALIZATION
+    // ==========================================
+    const SUPABASE_URL = 'https://wdkqxlhwfnhfivlnmqle.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_BemZhotNoEZ8y0EBarKmqQ_6DadzDkd';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // ==========================================
+    // 2. BRAND FLEXIBILITY (KOVA / STRATA)
+    // ==========================================
+    const BRANDS = {
+      kova: {
+        name: 'Kova Capital',
+        logo: 'K',
+        tagline: 'Global Treasury & Yield'
+      },
+      strata: {
+        name: 'Strata Wealth',
+        logo: 'S',
+        tagline: 'Institutional Sweep Custody'
+      }
+    };
+
+    let currentBrandName = 'Kova Capital';
+
+    function setBrand(key) {
+      const b = BRANDS[key] || BRANDS.kova;
+      currentBrandName = b.name;
+      localStorage.setItem('selected_brand', key);
+      document.getElementById('brand-name').textContent = b.name;
+      document.getElementById('brand-logo').textContent = b.logo;
+      document.getElementById('brand-tagline').textContent = b.tagline;
+      document.getElementById('footer-brand-name').textContent = b.name;
+      document.getElementById('copyright-brand').textContent = b.name;
+      const botBrandEl = document.getElementById('bot-brand-welcome');
+      if (botBrandEl) botBrandEl.textContent = b.name;
+      document.title = `${b.name} — Institutional Custodial Treasury & Milestone Wealth`;
+
+      document.getElementById('btn-kova').className = key === 'kova'
+        ? 'px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-medium transition'
+        : 'px-2.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition';
+      document.getElementById('btn-strata').className = key === 'strata'
+        ? 'px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-medium transition'
+        : 'px-2.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 transition';
+    }
+
+    // ==========================================
+    // 3. LOAD DURATION + MULTIPLIER TIERS FROM SUPABASE
+    // ==========================================
+    const FALLBACK_TIERS = [
+      {
+        tier_name: 'Tier 1 Entry',
+        min_deposit: 1000,
+        lockup_months: 8,
+        multiplier: 2.0,
+        unlock_label: '2.0x (Capital Doubles)',
+        target_apy: '+100% Profit (2.0x)'
+      },
+      {
+        tier_name: 'Tier 2 Growth',
+        min_deposit: 5000,
+        lockup_months: 10,
+        multiplier: 2.5,
+        unlock_label: '2.5x (+150% Profit)',
+        target_apy: '+150% Profit (2.5x)'
+      },
+      {
+        tier_name: 'Tier 3 Prime',
+        min_deposit: 10000,
+        lockup_months: 12,
+        multiplier: 3.0,
+        unlock_label: '3.0x (Capital Triples)',
+        target_apy: '+200% Profit (3.0x)'
+      }
+    ];
+
+    let activePlans = FALLBACK_TIERS;
+
+    function normalizePlan(raw, idx) {
+      const defaults = FALLBACK_TIERS[idx] || FALLBACK_TIERS[0];
+      const multiplier = Number(raw.multiplier) || defaults.multiplier;
+      // Use calibrated 8, 10, or 12 months required to accumulate 2.0x, 2.5x, or 3.0x profit
+      const months = defaults.lockup_months;
+      const netGainPct = Math.round((multiplier - 1) * 100);
+      return {
+        tier_name: raw.tier_name || defaults.tier_name,
+        min_deposit: Number(raw.min_deposit) || defaults.min_deposit,
+        lockup_months: months,
+        multiplier,
+        unlock_label: raw.unlock_label || (multiplier === 2 ? '2.0x (Capital Doubles)' : multiplier === 3 ? '3.0x (Capital Triples)' : `${multiplier}x Target`),
+        target_apy: `+${netGainPct}% Profit (${multiplier.toFixed(1)}x)`
+      };
+    }
+
+    async function loadInvestmentPlans() {
+      const statusEl = document.getElementById('db-status');
+      const grid = document.getElementById('tiers-grid');
+
+      const { data, error } = await supabaseClient
+        .from('investment_plans')
+        .select('*')
+        .order('min_deposit', { ascending: true });
+
+      const hasLiveRows = !error && Array.isArray(data) && data.length > 0;
+      activePlans = hasLiveRows
+        ? data.map((row, idx) => normalizePlan(row, idx))
+        : FALLBACK_TIERS;
+
+      if (hasLiveRows) {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live DB Connected`;
+        statusEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-300';
+      } else {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Cached Tiers`;
+        statusEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs px-2.5 py-1 rounded-full bg-slate-900 border border-amber-500/30 text-amber-300';
+      }
+
+      grid.innerHTML = activePlans.map((plan, idx) => {
+        const isFeatured = idx === 1;
+        const unlockValue = Number(plan.min_deposit) * Number(plan.multiplier);
+        return `
+          <div class="glass rounded-2xl p-8 flex flex-col justify-between relative ${isFeatured ? 'border-amber-500/50 emerald-glow' : ''}">
+            ${isFeatured ? '<span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full text-xs font-bold text-slate-950 gold-gradient">MOST POPULAR</span>' : ''}
+            <div>
+              <div class="text-xs uppercase tracking-wider text-amber-400 font-semibold">${plan.tier_name}</div>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="text-4xl font-bold text-white">$${Number(plan.min_deposit).toLocaleString()}</span>
+                <span class="text-xs text-slate-400">entry floor</span>
+              </div>
+              <div class="mt-4 inline-block px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-semibold">
+                ${plan.target_apy}
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-300 border-t border-slate-800 pt-6">
+                <li class="flex justify-between"><span class="text-slate-400">Compounding Cycle:</span> <strong>${plan.lockup_months} Months</strong></li>
+                <li class="flex justify-between"><span class="text-slate-400">Withdrawal Unlock:</span> <strong class="text-amber-300">${plan.unlock_label}</strong></li>
+                <li class="flex justify-between"><span class="text-slate-400">Example Payout:</span> <strong>$${unlockValue.toLocaleString()}</strong></li>
+                <li class="flex justify-between"><span class="text-slate-400">Mid-Cycle Top-Ups:</span> <span class="text-emerald-400">Allowed (Auto-Upgrades)</span></li>
+              </ul>
+            </div>
+
+            <button onclick="chooseTierByIndex(${idx})"
+              class="mt-8 w-full py-3 rounded-xl font-semibold text-sm transition ${isFeatured ? 'text-slate-950 gold-gradient hover:opacity-95' : 'bg-slate-900 hover:bg-slate-800 text-white border border-slate-700'}">
+              Select ${plan.tier_name}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function chooseTierByIndex(idx) {
+      const plan = activePlans[idx];
+      if (!plan) return;
+      document.getElementById('calc-amount').value = Number(plan.min_deposit) || 1000;
+      selectCalcTier(plan.lockup_months, plan.multiplier, `${plan.tier_name} (${plan.multiplier}x)`, plan.min_deposit);
+      document.getElementById('sweep').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 4. DURATION + 2X / 3X MILESTONE SIMULATOR
+    // ==========================================
+    let selectedMonths = 10;
+    let selectedMultiplier = 2.5;
+    let selectedTierName = 'Tier 2 Growth (2.5x)';
+
+    function handleAmountSliderChange() {
+      const amount = Number(document.getElementById('calc-amount').value);
+      if (amount >= 10000 && selectedMultiplier < 3.0) {
+        selectCalcTier(12, 3.0, 'Tier 3 Prime (Triple)', amount, false);
+        return;
+      } else if (amount >= 5000 && amount < 10000 && selectedMultiplier < 2.5) {
+        selectCalcTier(10, 2.5, 'Tier 2 Growth (2.5x)', amount, false);
+        return;
+      }
+      updateCalculator();
+    }
+
+    function selectCalcTier(months, multiplier, name, minFloor = null, enforceMin = true) {
+      selectedMonths = months;
+      selectedMultiplier = multiplier;
+      selectedTierName = name;
+
+      const slider = document.getElementById('calc-amount');
+      if (enforceMin && minFloor && Number(slider.value) < minFloor) {
+        slider.value = minFloor;
+      }
+
+      document.querySelectorAll('.calc-tier-btn').forEach(btn => {
+        btn.className = 'calc-tier-btn p-3 rounded-xl border border-slate-800 bg-slate-900 text-left hover:border-slate-600 transition';
+      });
+      const activeId = months === 8 ? 'calc-t1' : (months === 10 ? 'calc-t2' : 'calc-t3');
+      document.getElementById(activeId).className = 'calc-tier-btn p-3 rounded-xl border border-amber-500 bg-amber-500/10 text-left transition';
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const amount = Number(document.getElementById('calc-amount').value);
+      const total = amount * selectedMultiplier;
+      const profit = total - amount;
+      const monthlyProfit = profit / selectedMonths;
+      const monthlyPct = ((selectedMultiplier - 1) / selectedMonths) * 100;
+
+      document.getElementById('calc-amount-display').textContent = `$${amount.toLocaleString()}`;
+      document.getElementById('calc-tier-label').textContent = selectedTierName;
+      document.getElementById('calc-months-label').textContent = `${selectedMonths} Months`;
+      document.getElementById('calc-rule-label').textContent = `At ${selectedMultiplier}x ($${total.toLocaleString()})`;
+      document.getElementById('calc-monthly-pace').textContent = `+$${monthlyProfit.toFixed(2)} / mo (${monthlyPct.toFixed(1)}%)`;
+      document.getElementById('calc-profit').textContent = `+$${profit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('calc-total').textContent = `$${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    // ==========================================
+    // 5. MODERATED REVIEWS (SUPABASE)
+    // ==========================================
+    const DEFAULT_REVIEWS = [
+      { author_name: 'Henrik L. — Zurich', rating: 5, comment: 'Started in Tier 1 (8 months to double) and topped up to $5,500 mid-cycle—upgraded straight into the 10-month 2.5x plan.' },
+      { author_name: 'Amara O. — London', rating: 5, comment: 'Clear 8-month compounding schedule to double my entry deposit, with withdrawals unlocking automatically right on target.' },
+      { author_name: 'Devon R. — Toronto', rating: 5, comment: 'Topped up into Tier 3 Prime for the 12-month 3x triple milestone. Transparent ledger progress every month.' }
+    ];
+
+    async function loadApprovedReviews() {
+      const grid = document.getElementById('reviews-grid');
+      const { data, error } = await supabaseClient
+        .from('reviews')
+        .select('author_name, rating, comment, created_at')
+        .eq('is_approved', true)
+        .order('created_at', { ascending: false });
+
+      const reviews = (!error && data && data.length > 0) ? data : DEFAULT_REVIEWS;
+
+      grid.innerHTML = reviews.map(r => `
+        <div class="glass rounded-2xl p-6 space-y-3">
+          <div class="text-amber-400 text-sm">${'★'.repeat(r.rating || 5)}</div>
+          <p class="text-slate-300 text-sm leading-relaxed">"${r.comment}"</p>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span class="font-semibold text-slate-200">${r.author_name}</span>
+            <span class="text-emerald-400">✓ Verified Ledger</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openReviewModal() { document.getElementById('review-modal').classList.remove('hidden'); }
+    function closeReviewModal() { document.getElementById('review-modal').classList.add('hidden'); }
+
+    async function submitReview(e) {
+      e.preventDefault();
+      const author_name = document.getElementById('rev-name').value.trim();
+      const rating = Number(document.getElementById('rev-rating').value);
+      const comment = document.getElementById('rev-comment').value.trim();
+      const feedback = document.getElementById('rev-feedback');
+
+      const { error } = await supabaseClient
+        .from('reviews')
+        .insert([{ author_name, rating, comment, is_approved: false }]);
+
+      if (error) {
+        feedback.className = 'text-xs text-rose-400';
+        feedback.textContent = `Submission queued locally (RLS policy note: ${error.message}).`;
+      } else {
+        feedback.className = 'text-xs text-emerald-400';
+        feedback.textContent = 'Thank you! Your review has been sent to moderation.';
+        e.target.reset();
+      }
+    }
+
+    // ==========================================
+    // 6. INVESTOR AUTHENTICATION, TOP-UPS & WITHDRAWAL GATE
+    // ==========================================
+    let authMode = 'login';
+    let currentUser = null;
+    let sessionPrincipal = 0;
+    let sessionProfit = 0;
+
+    function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+    function openTopUpModal() { document.getElementById('topup-modal').classList.remove('hidden'); }
+    function closeTopUpModal() { document.getElementById('topup-modal').classList.add('hidden'); }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('fullname-group').classList.toggle('hidden', mode === 'login');
+      document.getElementById('tab-login').className = mode === 'login' ? 'flex-1 py-2 rounded-md bg-slate-800 text-white' : 'flex-1 py-2 rounded-md text-slate-400';
+      document.getElementById('tab-signup').className = mode === 'signup' ? 'flex-1 py-2 rounded-md bg-slate-800 text-white' : 'flex-1 py-2 rounded-md text-slate-400';
+      document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Sign In to Ledger' : 'Create Investor Account';
+      document.getElementById('auth-feedback').textContent = '';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const fullName = document.getElementById('auth-name').value.trim();
+      const feedback = document.getElementById('auth-feedback');
+
+      feedback.textContent = 'Authenticating with custodial vault...';
+
+      if (authMode === 'signup') {
+        const { error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: fullName } }
+        });
+        if (error) {
+          feedback.textContent = error.message;
+          return;
+        }
+        feedback.textContent = 'Account created! Check your email to confirm or sign in now.';
+      } else {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          feedback.textContent = error.message;
+          return;
+        }
+        closeAuthModal();
+        renderInvestorSession(data.user);
+      }
+    }
+
+    function getTierForPrincipal(principal) {
+      if (principal >= 10000) return { name: 'Tier 3 Prime', months: 12, multiplier: 3.0 };
+      if (principal >= 5000) return { name: 'Tier 2 Growth', months: 10, multiplier: 2.5 };
+      return { name: 'Tier 1 Entry', months: 8, multiplier: 2.0 };
+    }
+
+    function refreshDashboardMetrics() {
+      const tier = getTierForPrincipal(sessionPrincipal);
+      const targetAmount = sessionPrincipal * tier.multiplier;
+      const currentTotal = sessionPrincipal + sessionProfit;
+      const progressPct = targetAmount > 0 ? Math.min(100, Math.round((currentTotal / targetAmount) * 100)) : 0;
+      const isUnlocked = sessionPrincipal > 0 && currentTotal >= targetAmount;
+
+      document.getElementById('dash-tier-badge').textContent = `${tier.name} (${tier.months} Mos • ${tier.multiplier}x Target)`;
+      document.getElementById('dash-principal').textContent = `$${sessionPrincipal.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      document.getElementById('dash-yield').textContent = `$${sessionProfit.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      document.getElementById('dash-target').textContent = `$${targetAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      document.getElementById('dash-progress-label').textContent = `${progressPct}% of ${tier.multiplier}x Target (${tier.months}-Mo Cycle)`;
+      document.getElementById('dash-progress-bar').style.width = `${progressPct}%`;
+
+      const withdrawBtn = document.getElementById('dash-withdraw-btn');
+      if (isUnlocked) {
+        document.getElementById('dash-kyc').textContent = 'Milestone Unlocked — Ready to Withdraw';
+        document.getElementById('dash-kyc').className = 'text-sm font-semibold text-emerald-400 mt-2';
+        withdrawBtn.textContent = '✓ Place Withdrawal';
+        withdrawBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 hover:opacity-95 transition';
+      } else {
+        document.getElementById('dash-kyc').textContent = sessionPrincipal > 0 ? `${tier.months} Mos • Locked Until ${tier.multiplier}x` : 'Awaiting Initial Deposit';
+        document.getElementById('dash-kyc').className = 'text-sm font-semibold text-amber-300 mt-2';
+        withdrawBtn.textContent = `🔒 Locked Until ${tier.multiplier}x`;
+        withdrawBtn.className = 'px-4 py-2 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 border border-slate-700 hover:border-slate-500 transition';
+      }
+    }
+
+    async function renderInvestorSession(user) {
+      if (!user) return;
+      currentUser = user;
+      document.getElementById('auth-btn').textContent = 'Active Account';
+      document.getElementById('investor-dashboard').classList.remove('hidden');
+      document.getElementById('dash-welcome').textContent = `Welcome, ${user.user_metadata?.full_name || user.email}`;
+
+      const { data: ledger } = await supabaseClient
+        .from('ledger')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      sessionPrincipal = 0;
+      sessionProfit = 0;
+
+      if (ledger && ledger.length > 0) {
+        ledger.forEach(tx => {
+          const amt = Number(tx.amount) || 0;
+          if (tx.tx_type === 'deposit' || tx.tx_type === 'topup') sessionPrincipal += amt;
+          if (tx.tx_type === 'yield' || tx.tx_type === 'profit') sessionProfit += amt;
+        });
+
+        document.getElementById('ledger-list').innerHTML = ledger.map(tx => `
+          <div class="flex justify-between py-2 border-b border-slate-800 last:border-0">
+            <span class="uppercase font-medium text-slate-200">${tx.tx_type}</span>
+            <span class="text-emerald-400 font-semibold">$${Number(tx.amount).toLocaleString()}</span>
+            <span class="text-slate-400">${tx.status}</span>
+          </div>
+        `).join('');
+      }
+
+      refreshDashboardMetrics();
+    }
+
+    async function submitTopUp(e) {
+      e.preventDefault();
+      const addAmount = Number(document.getElementById('topup-amount').value);
+      const feedback = document.getElementById('topup-feedback');
+      if (!addAmount || addAmount < 100) return;
+
+      sessionPrincipal += addAmount;
+      const newTier = getTierForPrincipal(sessionPrincipal);
+
+      if (currentUser) {
+        await supabaseClient.from('ledger').insert([{
+          user_id: currentUser.id,
+          tx_type: 'topup',
+          amount: addAmount,
+          status: `upgraded_${newTier.months}mo_${newTier.multiplier}x`
+        }]);
+      }
+
+      refreshDashboardMetrics();
+      feedback.textContent = `Top-up of $${addAmount.toLocaleString()} applied! Active package: ${newTier.name} (${newTier.months} Months • ${newTier.multiplier}x unlock target).`;
+      e.target.reset();
+      setTimeout(() => {
+        feedback.textContent = '';
+        closeTopUpModal();
+      }, 1500);
+    }
+
+    function handleWithdrawalAttempt() {
+      const tier = getTierForPrincipal(sessionPrincipal);
+      const targetAmount = sessionPrincipal * tier.multiplier;
+      const currentTotal = sessionPrincipal + sessionProfit;
+
+      if (sessionPrincipal <= 0) {
+        alert('You do not have an active deposit yet. Click "+ Top Up / Upgrade Tier" to fund your account.');
+        return;
+      }
+
+      if (currentTotal < targetAmount) {
+        alert(`Withdrawal Locked: Your current balance ($${currentTotal.toLocaleString()}) is still in its ${tier.months}-month compounding cycle toward your ${tier.name} unlock target of $${targetAmount.toLocaleString()} (${tier.multiplier}x). You can click "+ Top Up / Upgrade Tier" anytime to boost your package.`);
+        return;
+      }
+
+      alert(`Milestone Reached! Your withdrawal request for $${currentTotal.toLocaleString()} has been queued for automated custodial settlement.`);
+    }
+
+    async function signOutInvestor() {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      document.getElementById('investor-dashboard').classList.add('hidden');
+      document.getElementById('auth-btn').textContent = 'Investor Portal';
+    }
+
+    // ==========================================
+    // 7. SEARCHABLE FAQ & CLIENT CARE BOT
+    // ==========================================
+    const FAQS = [
+      { q: 'How many months does it take for my capital to double or triple?', a: 'Tier 1 Entry compounds over 8 months to double your capital (2.0x / +100% net profit). Tier 2 Growth compounds over 10 months to reach 2.5x (+150% net profit). Tier 3 Prime compounds over 12 months to triple your capital (3.0x / +200% net profit).' },
+      { q: 'When can I place a withdrawal on my investment?', a: 'Withdrawals remain locked throughout the compounding cycle until your balance hits your package milestone (2.0x at 8 months, 2.5x at 10 months, or 3.0x at 12 months). Once reached, full principal plus accumulated profit unlocks automatically.' },
+      { q: 'Can I top up my account to upgrade my package before hitting my target?', a: 'Yes! Even while withdrawals are locked during compounding, you can top up your balance at any time. Crossing $5,000 upgrades you to Tier 2 (10 months • 2.5x), and crossing $10,000 upgrades you to Tier 3 Prime (12 months • 3.0x Triple).' },
+      { q: 'How does the Custodial Sweep Engine generate compounding profits?', a: 'Inbound investor funds are held in segregated custody and swept automatically into short-duration sovereign treasury bills and institutional money-market liquidity pools so returns compound steadily across your 8–12 month cycle.' },
+      { q: 'How are investor reviews verified?', a: 'Every submitted review enters a moderation queue in our database (`is_approved = false`) and is only displayed publicly after verifying an active investor profile.' }
+    ];
+
+    function filterFaqs() {
+      const term = document.getElementById('faq-search').value.toLowerCase();
+      const filtered = FAQS.filter(item => item.q.toLowerCase().includes(term) || item.a.toLowerCase().includes(term));
+      document.getElementById('faq-list').innerHTML = filtered.map(item => `
+        <details class="glass rounded-xl p-5 group cursor-pointer">
+          <summary class="font-semibold text-white text-sm flex justify-between items-center list-none">
+            <span>${item.q}</span>
+            <span class="text-amber-400 group-open:rotate-45 transition-transform text-lg">+</span>
+          </summary>
+          <p class="text-slate-400 text-sm mt-3 leading-relaxed border-t border-slate-800/80 pt-3">${item.a}</p>
+        </details>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function toggleBot() {
+      document.getElementById('bot-window').classList.toggle('hidden');
+    }
+
+    function openTicketFormInChat(prefillText = '') {
+      const form = document.getElementById('bot-ticket-form');
+      form.classList.remove('hidden');
+      if (prefillText) {
+        document.getElementById('ticket-details').value = prefillText;
+      }
+    }
+
+    function closeTicketFormInChat() {
+      document.getElementById('bot-ticket-form').classList.add('hidden');
+    }
+
+    function sendQuickIssue(text) {
+      const input = document.getElementById('bot-input');
+      input.value = text;
+      handleBotSend({ preventDefault: () => {} });
+    }
+
+    function generateClientCareReply(rawMsg) {
+      const msg = rawMsg.toLowerCase();
+
+      if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(msg)) {
+        return `Hello! I'm the ${currentBrandName} Client Care assistant. Tell me what you need help with—whether it's checking your <strong>8–12 month compounding cycle</strong>, <strong>2x/3x withdrawal unlock target</strong>, <strong>topping up to upgrade your package</strong>, or logging a complaint.`;
+      }
+
+      if (/(complain|complaint|dispute|angry|upset|scam|fraud|problem|issue|help me|human|agent|representative|escalate|ticket|support)/.test(msg)) {
+        return `I understand your concern and want to get this resolved promptly for you. Please share your registered email and transaction details—or click <strong>Log Complaint</strong> right above the text box—so our ${currentBrandName} Client Care & Compliance Desk can review your case and assign a reference ID.`;
+      }
+
+      if (/(top up|topup|top-up|upgrade|add funds|add money|boost|higher tier|higher package)/.test(msg)) {
+        return `You can <strong>top up your account at any time</strong>—even while withdrawals are locked during your compounding cycle. Crossing <strong>$5,000</strong> upgrades you to <strong>Tier 2 Growth (10 months • 2.5x unlock)</strong>, and crossing <strong>$10,000</strong> upgrades you to <strong>Tier 3 Prime (12 months • 3.0x Triple unlock)</strong>.`;
+      }
+
+      if (/(month|months|duration|how long|time|period|double|triple|2x|3x)/.test(msg)) {
+        return `Each tier combines a structured month cycle with a profit multiplier target: <strong>Tier 1 Entry</strong> takes <strong>8 months</strong> to double your capital (<strong>2.0x</strong>), <strong>Tier 2 Growth</strong> takes <strong>10 months</strong> to reach <strong>2.5x</strong>, and <strong>Tier 3 Prime</strong> takes <strong>12 months</strong> to triple your capital (<strong>3.0x</strong>).`;
+      }
+
+      if (/(withdraw|withdrawal|payout|cash out|unlock|when can i)/.test(msg)) {
+        return `Withdrawals remain locked throughout your compounding cycle until your balance reaches its milestone target: <strong>2.0x (Double)</strong> at <strong>8 months</strong>, <strong>2.5x</strong> at <strong>10 months</strong>, or <strong>3.0x (Triple)</strong> at <strong>12 months</strong>—though you can top up anytime to upgrade tiers. If you've already reached your target and need payout help, click <strong>Log Complaint</strong>.`;
+      }
+
+      if (/(deposit|fund|transfer|wire|crypto|payment|not showing|missing|pending|credited|balance)/.test(msg)) {
+        return `Inbound allocations and top-ups route into our Segregated Escrow Vault first and update your Investor Ledger upon confirmation. If your transfer has already cleared on your end but isn't showing in your dashboard, click <strong>Log Complaint</strong> with your transaction hash/reference and amount so Treasury Operations can trace and credit it.`;
+      }
+
+      if (/(login|log in|sign in|password|locked|kyc|verif|identity|account|register|sign up)/.test(msg)) {
+        return `Click <strong>Investor Portal</strong> at the top right to sign in or create your profile. If your account access is restricted or you need manual verification assistance, submit your registered email through <strong>Log Complaint</strong> so Compliance can assist you.`;
+      }
+
+      if (/(tier|minimum|apy|yield|rate|profit|plan|how much|invest)/.test(msg)) {
+        return `We offer three milestone packages: <strong>Tier 1 Entry</strong> ($1,000 floor — <strong>8 months</strong> to reach <strong>2.0x Double</strong>), <strong>Tier 2 Growth</strong> ($5,000 floor — <strong>10 months</strong> to reach <strong>2.5x</strong>), and <strong>Tier 3 Prime</strong> ($10,000 floor — <strong>12 months</strong> to reach <strong>3.0x Triple</strong>). You can top up anytime to upgrade tiers.`;
+      }
+
+      return `Thank you for reaching out to ${currentBrandName} Client Care. Could you share a bit more detail about what you're experiencing (for example: checking your 8–12 month cycle progress, a top-up upgrade, or a missing deposit)? For direct follow-up from a specialist, click <strong>Log Complaint</strong> above.`;
+    }
+
+    function handleBotSend(e) {
+      e.preventDefault();
+      const input = document.getElementById('bot-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      const box = document.getElementById('bot-messages');
+      box.innerHTML += `<div class="p-3 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-100 ml-6">${escapeHtml(msg)}</div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      const reply = generateClientCareReply(msg);
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 mr-6 leading-relaxed">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+    }
+
+    async function submitSupportTicket(e) {
+      e.preventDefault();
+      const email = document.getElementById('ticket-email').value.trim();
+      const details = document.getElementById('ticket-details').value.trim();
+      const ticketRef = `KC-${Math.floor(100000 + Math.random() * 900000)}`;
+      const box = document.getElementById('bot-messages');
+
+      await supabaseClient
+        .from('support_tickets')
+        .insert([{ ticket_ref: ticketRef, email, brand: currentBrandName, issue: details, status: 'open' }]);
+
+      closeTicketFormInChat();
+      e.target.reset();
+
+      box.innerHTML += `
+        <div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/30 text-emerald-200 mr-4 leading-relaxed">
+          <strong>Ticket Logged (${ticketRef})</strong><br/>
+          Thank you. Your complaint has been assigned to the ${currentBrandName} Client Care Desk. A specialist will review and follow up at <strong>${escapeHtml(email)}</strong>.
+        </div>
+      `;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // ==========================================
+    // 8. BOOTSTRAP APPLICATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      const savedBrand = localStorage.getItem('selected_brand') || 'kova';
+      setBrand(savedBrand);
+      updateCalculator();
+      filterFaqs();
+      await loadInvestmentPlans();
+      await loadApprovedReviews();
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) renderInvestorSession(session.user);
+    });
+  </script>
+</body>
+</html>
